@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida Financeira Básico</title>
+  <style>
+    :root {
+      --bg:#f6f2ff; --card:#fff; --text:#231f35; --muted:#706a80;
+      --primary:#6d35df; --dark:#3f1b86; --pink:#ff4fa3;
+      --green:#15a36a; --red:#d94141; --yellow:#f2b705;
+      --border:#e8ddff; --soft:#f1ebff;
+      --shadow:0 12px 30px rgba(63,27,134,.10);
+    }
+
+    [data-theme="dark"] {
+      --bg:#151020; --card:#211933; --text:#f7f1ff; --muted:#c8bdd9;
+      --primary:#9b72ff; --dark:#d7c8ff; --pink:#ff6fb5;
+      --green:#40d999; --red:#ff7777; --yellow:#ffd25d;
+      --border:#3a2c55; --soft:#302244;
+      --shadow:0 12px 30px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+
+    body {
+      margin:0;
+      background:
+        radial-gradient(circle at top left, rgba(255,79,163,.15), transparent 34%),
+        radial-gradient(circle at top right, rgba(109,53,223,.18), transparent 38%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    header {
+      background:linear-gradient(135deg,#43179d,#7e38f2,#ff4fa3);
+      color:white;
+      padding:30px 18px;
+      border-bottom-left-radius:34px;
+      border-bottom-right-radius:34px;
+      box-shadow:0 18px 40px rgba(63,27,134,.25);
+    }
+
+    .top {
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    h1 { margin:0; font-size:34px; letter-spacing:-1px; }
+    .subtitle { margin:8px 0 0; opacity:.95; max-width:660px; }
+
+    .top-controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+    .glass {
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.28);
+      padding:12px;
+      border-radius:18px;
+      min-width:210px;
+    }
+
+    .glass label { display:block; font-size:12px; margin-bottom:5px; }
+    .glass input { width:100%; border:0; border-radius:12px; padding:11px; }
+
+    main { max-width:1180px; margin:24px auto 50px; padding:0 16px; }
+
+    .dashboard {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .card, section {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .card h3 {
+      margin:0 0 10px;
+      color:var(--primary);
+      text-transform:uppercase;
+      font-size:11px;
+      letter-spacing:.7px;
+    }
+
+    .value { font-size:26px; font-weight:900; letter-spacing:-.8px; }
+    .positive { color:var(--green); }
+    .negative { color:var(--red); }
+
+    .layout {
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:18px;
+    }
+
+    @media (max-width:920px) {
+      .layout { grid-template-columns:1fr; }
+    }
+
+    section { margin-bottom:18px; }
+    section h2 { margin:0 0 14px; color:var(--dark); font-size:20px; }
+
+    .form-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    input, select, textarea {
+      width:100%;
+      border:1px solid var(--border);
+      background:var(--soft);
+      color:var(--text);
+      padding:11px;
+      border-radius:14px;
+      outline:none;
+      font-size:14px;
+    }
+
+    textarea { min-height:90px; resize:vertical; }
+
+    button {
+      border:0;
+      border-radius:14px;
+      background:var(--primary);
+      color:white;
+      padding:11px 14px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    button:hover { filter:brightness(.96); transform:translateY(-1px); }
+
+    .btn-green { background:var(--green); }
+    .btn-yellow { background:var(--yellow); color:#2b2300; }
+    .btn-red { background:var(--red); }
+    .btn-soft { background:var(--soft); color:var(--dark); border:1px solid var(--border); }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      overflow:hidden;
+      border-radius:16px;
+    }
+
+    th {
+      background:var(--soft);
+      color:var(--dark);
+      text-align:left;
+      padding:11px;
+      font-size:13px;
+    }
+
+    td {
+      padding:10px 11px;
+      border-bottom:1px solid var(--border);
+      font-size:14px;
+      vertical-align:top;
+    }
+
+    td button { padding:7px 10px; border-radius:10px; font-size:12px; }
+
+    .pill {
+      display:inline-block;
+      padding:4px 9px;
+      border-radius:999px;
+      background:var(--soft);
+      color:var(--primary);
+      font-weight:800;
+      font-size:12px;
+    }
+
+    .alert {
+      padding:14px;
+      border-radius:18px;
+      background:#fff7df;
+      border:1px solid #ffe09a;
+      color:#6e4c00;
+      margin:10px 0;
+      line-height:1.45;
+      font-size:14px;
+    }
+
+    [data-theme="dark"] .alert {
+      background:#3b3018;
+      border-color:#665120;
+      color:#ffe29a;
+    }
+
+    .alert.ok {
+      background:#eafaf3;
+      border-color:#b9efd5;
+      color:#126843;
+    }
+
+    [data-theme="dark"] .alert.ok {
+      background:#143627;
+      border-color:#286246;
+      color:#9bf1c5;
+    }
+
+    .alert.danger {
+      background:#fff0f0;
+      border-color:#ffc6c6;
+      color:#8e2525;
+    }
+
+    [data-theme="dark"] .alert.danger {
+      background:#3b1c24;
+      border-color:#713342;
+      color:#ffb0b0;
+    }
+
+    .small { font-size:13px; color:var(--muted); line-height:1.45; }
+
+    .ranking-item { margin-bottom:14px; }
+    .ranking-top {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:14px;
+      margin-bottom:6px;
+      font-weight:800;
+    }
+
+    .progress {
+      height:13px;
+      background:var(--soft);
+      border-radius:999px;
+      overflow:hidden;
+      margin:8px 0 12px;
+    }
+
+    .progress div {
+      height:100%;
+      width:0%;
+      border-radius:inherit;
+      background:linear-gradient(90deg,var(--primary),var(--pink));
+      transition:.3s;
+    }
+
+    .actions {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin:22px 0;
+    }
+
+    .premium-box {
+      border:1px dashed var(--primary);
+      background:rgba(109,53,223,.06);
+      border-radius:20px;
+      padding:16px;
+    }
+
+    .hidden { display:none; }
+
+    @media (max-width:560px) {
+      header { border-bottom-left-radius:24px; border-bottom-right-radius:24px; }
+      h1 { font-size:28px; }
+      main { padding:0 10px; }
+      .value { font-size:22px; }
+      .card, section { padding:14px; border-radius:20px; }
+      th, td { font-size:12px; padding:8px; }
+      button { width:100%; }
+    }
+
+    @media print {
+      header, .form-grid, .actions, button, input[type=file], .premium-box {
+        display:none !important;
+      }
+      body { background:white; }
+      main { max-width:none; margin:0; }
+      section, .card { box-shadow:none; border:1px solid #ddd; }
+      .layout { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>Vida Financeira Básico</h1>
+        <p class="subtitle">Controle simples para organizar receitas, gastos fixos e variáveis, essenciais e não essenciais.</p>
+      </div>
+
+      <div class="top-controls">
+        <div class="glass">
+          <label>Mês</label>
+          <input type="month" id="monthInput" onchange="changeMonth()" />
+        </div>
+        <button class="btn-soft" onclick="toggleTheme()">Tema claro/escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard">
+      <div class="card"><h3>Receitas</h3><div class="value" id="totalIncome">R$ 0,00</div></div>
+      <div class="card"><h3>Gastos fixos</h3><div class="value" id="totalFixed">R$ 0,00</div></div>
+      <div class="card"><h3>Gastos variáveis</h3><div class="value" id="totalVariable">R$ 0,00</div></div>
+      <div class="card"><h3>Saldo</h3><div class="value positive" id="finalBalance">R$ 0,00</div></div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <section>
+          <h2>💰 Receitas</h2>
+          <div class="form-grid">
+            <input id="incomeDesc" placeholder="Ex: Salário, renda extra..." />
+            <input id="incomeValue" type="number" step="0.01" placeholder="Valor" />
+            <button onclick="addIncome()">Adicionar receita</button>
+          </div>
+
+          <table>
+            <thead><tr><th>Descrição</th><th>Valor</th><th></th></tr></thead>
+            <tbody id="incomeTable"></tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>💸 Gastos</h2>
+
+          <div class="form-grid">
+            <select id="expenseCategory">
+              <option>Casa</option>
+              <option>Alimentação</option>
+              <option>Transporte</option>
+              <option>Saúde</option>
+              <option>Estudos</option>
+              <option>Relacionamento</option>
+              <option>Pets</option>
+              <option>Lazer</option>
+              <option>Compras</option>
+              <option>Outros</option>
+            </select>
+
+            <input id="expenseSubcategory" placeholder="Subcategoria: aluguel, internet, delivery..." />
+
+            <select id="expenseType">
+              <option value="fixo">Fixo</option>
+              <option value="variavel">Variável</option>
+            </select>
+
+            <select id="expenseEssential">
+              <option value="sim">Essencial</option>
+              <option value="nao">Não essencial</option>
+            </select>
+
+            <input id="expenseDesc" placeholder="Descrição do gasto" />
+            <input id="expenseValue" type="number" step="0.01" placeholder="Valor" />
+
+            <button onclick="addExpense()">Adicionar gasto</button>
+          </div>
+
+          <p class="small">Exemplo: Casa + Aluguel + Fixo + Essencial. Delivery: Alimentação + Delivery + Variável + Não essencial.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Subcategoria</th>
+                <th>Tipo</th>
+                <th>Essencial</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expenseTable"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2>📊 Resumo do mês</h2>
+          <div id="summaryBox" class="alert">Comece preenchendo suas receitas e gastos.</div>
+        </section>
+
+        <section>
+          <h2>🔒 Essencial x Não essencial</h2>
+          <div id="essentialBox" class="alert ok">Adicione gastos para ver a análise.</div>
+        </section>
+
+        <section>
+          <h2>📌 Onde está indo o dinheiro?</h2>
+          <div id="rankingBox" class="alert">Adicione gastos para ver o ranking.</div>
+          <div id="rankingList"></div>
+        </section>
+
+        <section class="premium-box">
+          <h2>✨ Recursos Premium</h2>
+          <p class="small">
+            A versão Premium pode incluir metas financeiras, modo casal, controle de cartões,
+            empréstimos, gráficos, comparação mês a mês e assistente de economia.
+          </p>
+        </section>
+
+        <section>
+          <h2>📝 Observações</h2>
+          <textarea id="notes" placeholder="Anote algo importante sobre este mês..."></textarea>
+        </section>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-green" onclick="saveData()">Salvar no navegador</button>
+      <button onclick="exportJSON()">Exportar backup JSON</button>
+      <button class="btn-soft" onclick="document.getElementById('importFile').click()">Importar backup JSON</button>
+      <button class="btn-yellow" onclick="exportCSV()">Exportar Excel/CSV</button>
+      <button onclick="window.print()">Imprimir/PDF</button>
+      <button class="btn-red" onclick="clearMonth()">Limpar mês</button>
+    </div>
+
+    <input id="importFile" class="hidden" type="file" accept=".json,.txt" onchange="importJSON(event)" />
+  </main>
+
+  <script>
+    const STORAGE_KEY = "vidaFinanceiraBasico_v1";
+    const today = new Date();
+    const defaultMonth = today.toISOString().slice(0, 7);
+
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      theme: "light",
+      months: {}
+    };
+
+    let currentMonth = defaultMonth;
+
+    function monthModel() {
+      return {
+        notes: "",
+        incomes: [],
+        expenses: []
+      };
+    }
+
+    function data() {
+      if (!db.months[currentMonth]) {
+        db.months[currentMonth] = monthModel();
+      }
+
+      db.months[currentMonth].incomes = db.months[currentMonth].incomes || [];
+
+      db.months[currentMonth].expenses = (db.months[currentMonth].expenses || []).map(item => ({
+        category: item.category || item.categoria || "Outros",
+        subcategory: item.subcategory || item.subcategoria || item.desc || item.descricao || "Gasto",
+        type: item.type || item.tipo || "variavel",
+        essential: item.essential || item.essencial || "nao",
+        desc: item.desc || item.descricao || item.description || item.nome || "Gasto",
+        value: Number(item.value || item.valor || 0)
+      }));
+
+      return db.months[currentMonth];
+    }
+
+    function money(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function sum(list, field = "value") {
+      return list.reduce((total, item) => total + Number(item[field] || 0), 0);
+    }
+
+    function saveData(showAlert = true) {
+      const notes = document.getElementById("notes");
+
+      if (notes) {
+        data().notes = notes.value;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+      if (showAlert) {
+        alert("Dados salvos no navegador!");
+      }
+
+      render();
+    }
+
+    function toggleTheme() {
+      db.theme = db.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", db.theme);
+      saveData(false);
+    }
+
+    function changeMonth() {
+      currentMonth = document.getElementById("monthInput").value || defaultMonth;
+      render();
+    }
+
+    function getNumber(id) {
+      return Number(document.getElementById(id).value || 0);
+    }
+
+    function clearInputs(ids) {
+      ids.forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    function addIncome() {
+      const desc = document.getElementById("incomeDesc").value.trim();
+      const value = getNumber("incomeValue");
+
+      if (!desc || !value) {
+        return alert("Preencha descrição e valor.");
+      }
+
+      data().incomes.push({ desc, value });
+
+      clearInputs(["incomeDesc", "incomeValue"]);
+      saveData(false);
+    }
+
+    function addExpense() {
+      const category = document.getElementById("expenseCategory").value;
+      const subcategory = document.getElementById("expenseSubcategory").value.trim();
+      const type = document.getElementById("expenseType").value;
+      const essential = document.getElementById("expenseEssential").value;
+      const desc = document.getElementById("expenseDesc").value.trim();
+      const value = getNumber("expenseValue");
+
+      if (!subcategory || !desc || !value) {
+        return alert("Preencha subcategoria, descrição e valor.");
+      }
+
+      data().expenses.push({
+        category,
+        subcategory,
+        type,
+        essential,
+        desc,
+        value
+      });
+
+      clearInputs(["expenseSubcategory", "expenseDesc", "expenseValue"]);
+      saveData(false);
+    }
+
+    function removeItem(list, index) {
+      data()[list].splice(index, 1);
+      saveData(false);
+    }
+
+    function totals() {
+      const d = data();
+
+      const incomes = sum(d.incomes);
+
+      const fixed = d.expenses
+        .filter(item => item.type === "fixo")
+        .reduce((total, item) => total + Number(item.value || 0), 0);
+
+      const variable = d.expenses
+        .filter(item => item.type !== "fixo")
+        .reduce((total, item) => total + Number(item.value || 0), 0);
+
+      const essential = d.expenses
+        .filter(item => item.essential === "sim")
+        .reduce((total, item) => total + Number(item.value || 0), 0);
+
+      const nonEssential = d.expenses
+        .filter(item => item.essential !== "sim")
+        .reduce((total, item) => total + Number(item.value || 0), 0);
+
+      const expenses = fixed + variable;
+      const balance = incomes - expenses;
+
+      return { incomes, fixed, variable, essential, nonEssential, expenses, balance };
+    }
+
+    function categoryRanking() {
+      const map = {};
+
+      data().expenses.forEach(item => {
+        const key = item.subcategory
+          ? `${item.category} - ${item.subcategory}`
+          : item.category;
+
+        map[key] = (map[key] || 0) + Number(item.value || 0);
+      });
+
+      return Object.entries(map)
+        .map(([category, value]) => ({ category, value }))
+        .filter(item => item.value > 0)
+        .sort((a, b) => b.value - a.value);
+    }
+
+    function renderTable(id, rows) {
+      document.getElementById(id).innerHTML = rows.join("");
+    }
+
+    function renderSummary() {
+      const t = totals();
+      const box = document.getElementById("summaryBox");
+
+      if (!t.incomes) {
+        box.className = "alert";
+        box.innerText = "Comece adicionando sua receita para o sistema calcular sua situação.";
+        return;
+      }
+
+      const committed = (t.expenses / t.incomes) * 100;
+
+      if (t.balance < 0) {
+        box.className = "alert danger";
+        box.innerHTML = `Seu mês está negativo em <b>${money(Math.abs(t.balance))}</b>. Revise gastos não essenciais e variáveis.`;
+      } else if (committed > 80) {
+        box.className = "alert";
+        box.innerHTML = `Você comprometeu <b>${committed.toFixed(0)}%</b> da renda. Saldo previsto: <b>${money(t.balance)}</b>.`;
+      } else {
+        box.className = "alert ok";
+        box.innerHTML = `Você comprometeu <b>${committed.toFixed(0)}%</b> da renda. Saldo previsto: <b>${money(t.balance)}</b>.`;
+      }
+    }
+
+    function renderEssential() {
+      const t = totals();
+      const box = document.getElementById("essentialBox");
+
+      if (!t.expenses) {
+        box.className = "alert ok";
+        box.innerText = "Adicione gastos para ver a análise.";
+        return;
+      }
+
+      const essentialPercent = t.expenses ? (t.essential / t.expenses) * 100 : 0;
+      const nonEssentialPercent = t.expenses ? (t.nonEssential / t.expenses) * 100 : 0;
+
+      box.className = "alert ok";
+      box.innerHTML = `
+        🔒 Essenciais: <b>${money(t.essential)}</b> (${essentialPercent.toFixed(0)}%)<br>
+        🔓 Não essenciais: <b>${money(t.nonEssential)}</b> (${nonEssentialPercent.toFixed(0)}%)<br><br>
+        Gastos fixos: <b>${money(t.fixed)}</b><br>
+        Gastos variáveis: <b>${money(t.variable)}</b>
+      `;
+    }
+
+    function renderRanking() {
+      const ranking = categoryRanking();
+      const total = ranking.reduce((sum, item) => sum + item.value, 0);
+
+      const rankingBox = document.getElementById("rankingBox");
+      const list = document.getElementById("rankingList");
+
+      if (!ranking.length) {
+        rankingBox.innerText = "Adicione gastos para ver o ranking.";
+        list.innerHTML = "";
+        return;
+      }
+
+      const top = ranking[0];
+      const percent = total ? (top.value / total) * 100 : 0;
+
+      rankingBox.innerHTML = `<b>Maior gasto:</b> ${top.category} — ${money(top.value)} (${percent.toFixed(0)}% dos gastos).`;
+
+      list.innerHTML = ranking.map(item => {
+        const itemPercent = total ? (item.value / total) * 100 : 0;
+
+        return `
+          <div class="ranking-item">
+            <div class="ranking-top">
+              <span>${item.category}</span>
+              <span>${money(item.value)} • ${itemPercent.toFixed(0)}%</span>
+            </div>
+            <div class="progress">
+              <div style="width:${itemPercent}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      document.documentElement.setAttribute("data-theme", db.theme || "light");
+
+      document.getElementById("monthInput").value = currentMonth;
+      document.getElementById("notes").value = data().notes || "";
+
+      const t = totals();
+
+      document.getElementById("totalIncome").innerText = money(t.incomes);
+      document.getElementById("totalFixed").innerText = money(t.fixed);
+      document.getElementById("totalVariable").innerText = money(t.variable);
+
+      const balance = document.getElementById("finalBalance");
+      balance.innerText = money(t.balance);
+      balance.className = "value " + (t.balance >= 0 ? "positive" : "negative");
+
+      renderTable("incomeTable", data().incomes.map((item, index) => `
+        <tr>
+          <td>${item.desc}</td>
+          <td>${money(item.value)}</td>
+          <td><button class="btn-red" onclick="removeItem('incomes',${index})">Excluir</button></td>
+        </tr>
+      `));
+
+      renderTable("expenseTable", data().expenses.map((item, index) => `
+        <tr>
+          <td><span class="pill">${item.category}</span></td>
+          <td>${item.subcategory}</td>
+          <td>${item.type === "fixo" ? "Fixo" : "Variável"}</td>
+          <td>${item.essential === "sim" ? "Sim" : "Não"}</td>
+          <td>${item.desc}</td>
+          <td>${money(item.value)}</td>
+          <td><button class="btn-red" onclick="removeItem('expenses',${index})">Excluir</button></td>
+        </tr>
+      `));
+
+      renderSummary();
+      renderEssential();
+      renderRanking();
+    }
+
+    document.getElementById("notes").addEventListener("input", () => {
+      data().notes = document.getElementById("notes").value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    });
+
+    function normalizeImportedBackup(imported) {
+      if (imported && imported.months) {
+        return {
+          theme: imported.theme || "light",
+          months: imported.months
+        };
+      }
+
+      if (imported && imported.meses) {
+        const converted = {
+          theme: imported.theme || "light",
+          months: {}
+        };
+
+        Object.keys(imported.meses).forEach(monthKey => {
+          const oldMonth = imported.meses[monthKey] || {};
+
+          converted.months[monthKey] = {
+            notes: oldMonth.observacoes || oldMonth.notes || "",
+            incomes: (oldMonth.receitas || oldMonth.incomes || []).map(item => ({
+              desc: item.desc || item.descricao || "Receita",
+              value: Number(item.valor || item.value || 0)
+            })),
+            expenses: [
+              ...(oldMonth.fixos || []).map(item => ({
+                category: item.categoria || item.category || "Casa",
+                subcategory: item.subcategoria || item.subcategory || item.desc || "Gasto fixo",
+                type: "fixo",
+                essential: "sim",
+                desc: item.desc || item.descricao || "Gasto fixo",
+                value: Number(item.valor || item.value || 0)
+              })),
+              ...(oldMonth.variaveis || oldMonth.expenses || []).map(item => ({
+                category: item.categoria || item.category || "Outros",
+                subcategory: item.subcategoria || item.subcategory || item.desc || "Gasto",
+                type: item.type || item.tipo || "variavel",
+                essential: item.essential || item.essencial || "nao",
+                desc: item.desc || item.descricao || "Gasto",
+                value: Number(item.valor || item.value || 0)
+              }))
+            ]
+          };
+        });
+
+        return converted;
+      }
+
+      throw new Error("Backup inválido");
+    }
+
+    function exportJSON() {
+      saveData(false);
+
+      const blob = new Blob([JSON.stringify(db, null, 2)], {
+        type: "application/json"
+      });
+
+      download(blob, `backup-vida-financeira-basico-${currentMonth}.json`);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        try {
+          const text = String(event.target.result || "").trim();
+
+          if (text.startsWith("<!DOCTYPE") || text.startsWith("<html")) {
+            alert("Você selecionou um arquivo HTML. Para importar dados, escolha o backup JSON.");
+            return;
+          }
+
+          const imported = JSON.parse(text);
+          db = normalizeImportedBackup(imported);
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+          render();
+
+          alert("Backup importado com sucesso!");
+        } catch {
+          alert("Não consegui importar. Escolha um arquivo JSON válido exportado pelo app.");
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    function csvEscape(value) {
+      return `"${String(value ?? "").replace(/"/g, '""')}"`;
+    }
+
+    function exportCSV() {
+      const d = data();
+
+      const rows = [
+        ["Tipo", "Categoria", "Subcategoria", "Tipo de gasto", "Essencial", "Descrição", "Valor", "Mês"].map(csvEscape).join(";")
+      ];
+
+      d.incomes.forEach(item => {
+        rows.push(["Receita", "", "", "", "", item.desc, item.value, currentMonth].map(csvEscape).join(";"));
+      });
+
+      d.expenses.forEach(item => {
+        rows.push([
+          "Gasto",
+          item.category,
+          item.subcategory,
+          item.type,
+          item.essential,
+          item.desc,
+          item.value,
+          currentMonth
+        ].map(csvEscape).join(";"));
+      });
+
+      const blob = new Blob(["\ufeff" + rows.join("\n")], {
+        type: "text/csv;charset=utf-8;"
+      });
+
+      download(blob, `vida-financeira-basico-${currentMonth}.csv`);
+    }
+
+    function download(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = filename;
+
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function clearMonth() {
+      if (confirm("Apagar todos os dados do mês atual?")) {
+        db.months[currentMonth] = monthModel();
+        saveData(false);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
